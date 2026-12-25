@@ -1,0 +1,15 @@
+@model IEnumerable<DoctorSystem.Models.Appointment>
+@{
+    ViewData["Title"] = "Appointments";
+}
+<h2>Appointments</h2>
+<a asp-action="Create" class="btn btn-primary mb-3">Book Appointment</a>
+<table class="table table-striped">
+    <thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Status</th><th>Notes</th></tr></thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr><td>@item.Patient.FullName</td><td>@item.Doctor.FullName</td><td>@item.AppointmentData.ToString("dd/MM/yyyy hh:mm tt")</td><td><span class="badge bg-primary">@item.Status</span></td><td>@item.Notes</td></tr>
+        }
+    </tbody>
+</table>

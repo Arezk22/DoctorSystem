@@ -1,0 +1,11 @@
+@model DoctorSystem.Models.Patient
+@{
+    ViewData["Title"] = "Delete Patient";
+}
+<h2>Delete Patient</h2>
+<p>Are you sure you want to delete <strong>@Model.FullName</strong>?</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>

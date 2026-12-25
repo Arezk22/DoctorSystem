@@ -1,0 +1,30 @@
+@model IEnumerable<DoctorSystem.Models.Patient>
+@{
+    ViewData["Title"] = "Patients";
+}
+<h2>Patients</h2>
+<div class="d-flex justify-content-between mb-3">
+    <a asp-action="Create" class="btn btn-primary">Add Patient</a>
+    <form asp-action="Index" method="get" class="d-flex gap-2">
+        <input name="search" value="@ViewData["Search"]" class="form-control" placeholder="Search by name" />
+        <button type="submit" class="btn btn-outline-secondary">Search</button>
+    </form>
+</div>
+<table class="table table-striped">
+    <thead><tr><th>Name</th><th>Phone</th><th>Gender</th><th>Date of Birth</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FullName</td>
+                <td>@item.Phone</td>
+                <td>@item.Gender</td>
+                <td>@item.DateOfBirth?.ToString("dd/MM/yyyy")</td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
